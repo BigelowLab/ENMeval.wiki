@@ -5,7 +5,7 @@ ENMeval-with-sf-stars
 
 To what extent can the ENMeval vignette be replicated using the
 [sf](https://r-spatial.github.io/sf/)/[stars](https://r-spatial.github.io/stars/)
-packages. Below the [original
+packages? Below the [original
 vignette](https://jamiemkass.github.io/ENMeval/) is adapted for use with
 the [`stars` branch](https://github.com/BigelowLab/ENMeval).
 
@@ -16,12 +16,12 @@ the [`stars` branch](https://github.com/BigelowLab/ENMeval).
 remotes::install_github("BigelowLab/ENMeval", ref = "stars")
 ```
 
-### Note use of `NROW`
+### Note use of `NROW` instead of `nrow`
 
-Not that `NROW()` is used in place of `nrow()` to accommodate the use of
-`sfc` objects. These are not data bearing objects, they just have
-feature definitions.If an `sfc` object such as `foo` has 1000 features
-then `nrow(foo)` will yiled `NULL` (meaning no rows), while `NROW(foo)`
+Note that `NROW()` is used in place of `nrow()` to accommodate the use
+of `sfc` objects. These are not data-bearing objects, they just have
+feature definitions. If a `sfc` object such as `foo` has 1000 features
+then `nrow(foo)` will yield `NULL` (meaning no rows), while `NROW(foo)`
 will yield 1000. See `?NROW` for more information.
 
 -   [Introduction](#intro)
@@ -169,7 +169,7 @@ occs <- sf::st_crop(occs, bb)
 plot(occs, add = TRUE, col = 'orange')
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/envDownload-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/envDownload-1.png)<!-- -->
 
 Now let’s take a look at which areas of this extent are climatically
 different with respect to the areas associated with the occurrence
@@ -215,7 +215,7 @@ plot(occs.sim['mess'], reset = FALSE,
 plot(occs, add = TRUE, col = "black")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
 
 ``` r
 plot(occs.sim['mod'], reset = FALSE, 
@@ -224,7 +224,7 @@ plot(occs.sim['mod'], reset = FALSE,
 plot(occs, add = TRUE, col = "black")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-2-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-2-2.png)<!-- -->
 
 ``` r
 plot(occs.sim['mos'], reset = FALSE, 
@@ -233,7 +233,7 @@ plot(occs.sim['mos'], reset = FALSE,
 plot(occs, add = TRUE, col = "black")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-2-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-2-3.png)<!-- -->
 
 Since our models will compare the environment at occurrence localities
 to the environment at background localities, we need to sample random
@@ -273,7 +273,7 @@ plot(occs, add = TRUE, col = 'orange')
 plot(occs.buf, border = "blue", lwd = 3, add = TRUE)
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/backgExt-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/backgExt-1.png)<!-- -->
 
 ``` r
 # Crop environmental rasters to match the study extent
@@ -285,7 +285,7 @@ plot(occs, col = 'orange', add = TRUE)
 plot(occs.buf, border = "blue", lwd = 3, add = TRUE)
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/backgExt-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/backgExt-2.png)<!-- -->
 
 In the next step, we’ll sample 10,000 random points from the background
 (note that the number of background points is also a consideration you
@@ -308,7 +308,7 @@ plot(envs.bg[1], reset = FALSE)
 plot(bg, add = TRUE, pch = ".", col = 'orange')
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/backgPts-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/backgPts-1.png)<!-- -->
 
 ## Partitioning Occurrences for Evaluation
 
@@ -380,7 +380,7 @@ evalplot.grps(pts = occs, pts.grp = block$occs.grp, envs = envs) +
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-1.png)<!-- -->
 
 ``` r
 # PLotting the background shows that the background extent is partitioned in a way 
@@ -391,7 +391,7 @@ evalplot.grps(pts = bg, pts.grp = block$bg.grp, envs = envs.bg) +
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-2.png)<!-- -->
 
 ``` r
 # If we are curious how different the environment associated with each partition is from 
@@ -409,7 +409,7 @@ evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z, bg.z
 
     ## Warning: Removed 6600 rows containing non-finite values (stat_bin).
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-3.png)<!-- -->
 
 ``` r
 evalplot.envSim.hist(sim.type = "most_diff", ref.data = "occs", occs.z = occs.z, bg.z = bg.z, 
@@ -418,7 +418,7 @@ evalplot.envSim.hist(sim.type = "most_diff", ref.data = "occs", occs.z = occs.z,
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-4.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-4.png)<!-- -->
 
 ``` r
 evalplot.envSim.hist(sim.type = "most_sim", ref.data = "occs", occs.z = occs.z, bg.z = bg.z, 
@@ -427,7 +427,7 @@ evalplot.envSim.hist(sim.type = "most_sim", ref.data = "occs", occs.z = occs.z, 
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-5.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-5.png)<!-- -->
 
 ``` r
 # Here we plot environmental similarity values for the entire extent with respect 
@@ -442,7 +442,7 @@ evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = 
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-6.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-6.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "most_diff", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -453,7 +453,7 @@ evalplot.envSim.map(sim.type = "most_diff", ref.data = "occs", envs = envs, occs
     ## * Similarity values calculated by contrasting occurrences with all cell values in raster extent.
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-7.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-7.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "most_sim", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -464,7 +464,7 @@ evalplot.envSim.map(sim.type = "most_sim", ref.data = "occs", envs = envs, occs.
     ## * Similarity values calculated by contrasting occurrences with all cell values in raster extent.
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.block-8.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.block-8.png)<!-- -->
 
 #### 2. Checkerboard1
 
@@ -491,7 +491,7 @@ evalplot.grps(pts = occs, pts.grp = cb1$occs.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-1.png)<!-- -->
 
 ``` r
 # Plotting the background points shows the checkerboard pattern clearly.
@@ -500,7 +500,7 @@ evalplot.grps(pts = bg, pts.grp = cb1$bg.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-2.png)<!-- -->
 
 ``` r
 # We can see from the MESS maps that this method results in similar environmental 
@@ -515,7 +515,7 @@ evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z, bg.z
 
     ## Warning: Removed 2200 rows containing non-finite values (stat_bin).
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-3.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -527,7 +527,7 @@ evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = 
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-4.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-4.png)<!-- -->
 
 ``` r
 # We can increase the aggregation factor to give the groups bigger boxes.
@@ -538,7 +538,7 @@ evalplot.grps(pts = occs, pts.grp = cb1.large$occs.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-5.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-5.png)<!-- -->
 
 ``` r
 evalplot.grps(pts = bg, pts.grp = cb1.large$bg.grp, envs = envs.bg)
@@ -546,7 +546,7 @@ evalplot.grps(pts = bg, pts.grp = cb1.large$bg.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-6.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-6.png)<!-- -->
 
 ``` r
 evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z, 
@@ -560,7 +560,7 @@ evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z,
 
     ## Warning in RColorBrewer::brewer.pal(nk, "Set1"): Removed 2200 rows containing non-finite values (stat_bin).
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-7.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-7.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -571,7 +571,7 @@ evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = 
     ## * Similarity values calculated by contrasting occurrences with all cell values in raster extent.
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck1-8.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck1-8.png)<!-- -->
 
 #### 3. Checkerboard2
 
@@ -587,7 +587,7 @@ evalplot.grps(pts = occs, pts.grp = cb2$occs.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck2-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck2-1.png)<!-- -->
 
 ``` r
 # Plotting the background points shows the checkerboard pattern very clearly.
@@ -596,7 +596,7 @@ evalplot.grps(pts = bg, pts.grp = cb2$bg.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck2-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck2-2.png)<!-- -->
 
 ``` r
 # Different from checkerboard1, some partitions here do show some difference
@@ -610,7 +610,7 @@ evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z,
 
     ## Warning: Removed 6600 rows containing non-finite values (stat_bin).
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck2-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck2-3.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -622,7 +622,7 @@ evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = 
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ck2-4.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ck2-4.png)<!-- -->
 
 #### 4. Jackknife (leave-one-out)
 
@@ -648,7 +648,7 @@ evalplot.grps(pts = occs, pts.grp = jack$occs.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.jk-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.jk-1.png)<!-- -->
 
 #### 5. Random k-fold
 
@@ -669,7 +669,7 @@ evalplot.grps(pts = occs, pts.grp = rand$occs.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.rand-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.rand-1.png)<!-- -->
 
 ``` r
 # As the partitions are random, there is no large environmental difference between them.
@@ -682,7 +682,7 @@ evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z,
 
     ## Warning: Removed 11000 rows containing non-finite values (stat_bin).
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.rand-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.rand-2.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -694,7 +694,7 @@ evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = 
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.rand-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.rand-3.png)<!-- -->
 
 #### 6. Fully Withheld Testing Data
 
@@ -727,7 +727,7 @@ evalplot.grps(pts = rbind(occs, occs.testing),
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ind-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ind-1.png)<!-- -->
 
 ``` r
 # Next, let's extract the predictor variable values for our testing points.
@@ -747,7 +747,7 @@ evalplot.envSim.hist(sim.type = "mess", ref.data = "occs", occs.z = occs.z,
 
     ## Warning: Removed 4400 rows containing non-finite values (stat_bin).
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ind-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ind-2.png)<!-- -->
 
 ``` r
 evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = occs.z, 
@@ -759,7 +759,7 @@ evalplot.envSim.map(sim.type = "mess", ref.data = "occs", envs = envs, occs.z = 
 
     ## * Ignoring categorical variable biome...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.ind-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.ind-3.png)<!-- -->
 
 ``` r
 # We can see what is to be expected -- the testing dataset is much more restricted 
@@ -787,7 +787,7 @@ evalplot.grps(pts = occs, pts.grp = occs.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.user1-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.user1-1.png)<!-- -->
 
 When using the user-defined partitioning method, we need to supply
 `ENMevaluate()` with group identifiers for both occurrence AND
@@ -803,7 +803,7 @@ evalplot.grps(pts = bg, pts.grp = bg.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.user2-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.user2-1.png)<!-- -->
 
 Alternatively, we may think of various ways to partition background
 data. This depends on the goals of the study but we might, for example,
@@ -822,7 +822,7 @@ evalplot.grps(pts = bg, pts.grp = bg.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/part.user3-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/part.user3-1.png)<!-- -->
 
 We can also use other packages to partition our data. As an example, we
 next show how to use the R package
@@ -870,7 +870,7 @@ occsBg.sf <- dplyr::bind_rows(occs, bg)
     ## Warning: Raster pixels are placed at uneven horizontal intervals and will be
     ## shifted. Consider using geom_tile() instead.
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
 
 ``` r
 # We can pull out the partition information from the SpatialBlock object to assemble
@@ -882,7 +882,7 @@ evalplot.grps(pts = bg, pts.grp = bg.grp, envs = envs.bg)
 
     ## Plotting first attribute in stars...
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-3-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-3-2.png)<!-- -->
 
 Selecting which of these data partitioning methods to use should be
 based on the research objectives and the characteristics of the study
@@ -952,7 +952,7 @@ e.mx.l <- ENMevaluate(occs = occs, envs = envs, bg = bg,
     ## 
     ## *** Running ENMeval v2.0.4 with maxnet from maxnet package v0.1.4 ***
 
-    ## ENMevaluate completed in 0 minutes 13.8 seconds.
+    ## ENMevaluate completed in 0 minutes 12.7 seconds.
 
 ``` r
 e.mx.l
@@ -995,7 +995,7 @@ e.mx <- ENMevaluate(occs = occs, envs = envs, bg = bg,
     ## 
     ## *** Running ENMeval v2.0.4 with maxnet from maxnet package v0.1.4 ***
 
-    ## ENMevaluate completed in 4 minutes 12.7 seconds.
+    ## ENMevaluate completed in 4 minutes 8.9 seconds.
 
 ``` r
 e.mx
@@ -1545,14 +1545,14 @@ color of the points and lines represents the feature class.
 evalplot.stats(e = e.mx, stats = "or.mtp", color = "fc", x.var = "rm")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.res-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.res-1.png)<!-- -->
 
 ``` r
 # We can plot more than one statistic at once with ggplot facetting.
 evalplot.stats(e = e.mx, stats = c("or.mtp", "auc.val"), color = "fc", x.var = "rm")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.res-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.res-2.png)<!-- -->
 
 ``` r
 # Sometimes the error bars make it hard to visualize the plot, so we can try turning them off.
@@ -1560,7 +1560,7 @@ evalplot.stats(e = e.mx, stats = c("or.mtp", "auc.val"), color = "fc", x.var = "
                error.bars = FALSE)
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.res-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.res-3.png)<!-- -->
 
 ``` r
 # We can also fiddle with the dodge argument to jitter the positions of overlapping points.
@@ -1568,7 +1568,7 @@ evalplot.stats(e = e.mx, stats = c("or.mtp", "auc.val"), color = "fc", x.var = "
                dodge = 0.5)
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.res-4.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.res-4.png)<!-- -->
 
 ``` r
 # Finally, we can switch which variables are on the x-axis and which symbolized by color.
@@ -1577,7 +1577,7 @@ evalplot.stats(e = e.mx, stats = c("or.mtp", "auc.val"), color = "rm", x.var = "
                error.bars = FALSE)
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.res-5.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.res-5.png)<!-- -->
 
 ## Model selection
 
@@ -1656,7 +1656,7 @@ mod.seq$betas
 plot(mod.seq, type = "cloglog")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/mod.obj1-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/mod.obj1-1.png)<!-- -->
 
 ``` r
 # The above function plots with graphical customizations to include multiple plots on 
@@ -1702,7 +1702,7 @@ points(eval.bg(e.mx), pch = 3, col = eval.bg.grp(e.mx), cex = 0.5)
 points(eval.occs(e.mx), pch = 21, bg = eval.occs.grp(e.mx))
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plotPred-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plotPred-1.png)<!-- -->
 
 Let us now explore how model complexity changes the predictions in our
 example. We will compare the simple model built with only linear feature
@@ -1778,13 +1778,13 @@ length(mod.complex$betas)
 plot(mod.simple, type = "cloglog")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.pred2-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.pred2-1.png)<!-- -->
 
 ``` r
 plot(mod.complex, type = "cloglog")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.pred2-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.pred2-2.png)<!-- -->
 
 ``` r
 # Finally, let's cut the plotting area into two rows to visualize the predictions 
@@ -1798,7 +1798,7 @@ plot(eval.predictions(e.mx)[['fc.LQH_rm.1']], ylim = c(-30,20), xlim = c(-90,-30
      legend = FALSE, main = 'LQH_1 prediction')
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/plot.pred2-3.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/plot.pred2-3.png)<!-- -->
 
 ## Null models
 
@@ -1898,14 +1898,14 @@ evalplot.nulls(mod.null, stats = c("or.10p", "auc.val"), plot.type = "histogram"
 
     ## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
 
 ``` r
 # Or we can visualize the results with a violin plot.
 evalplot.nulls(mod.null, stats = c("or.10p", "auc.val"), plot.type = "violin")
 ```
 
-![](ENMevel-with-sf-stars_files/figure-gfm/unnamed-chunk-14-2.png)<!-- -->
+![](ENMeval-with-sf-stars_files/figure-gfm/unnamed-chunk-14-2.png)<!-- -->
 
 ## Metadata
 

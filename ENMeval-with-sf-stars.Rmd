@@ -7,7 +7,7 @@ output: github_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 ## Preamble
-To what extent can the ENMeval vignette be replicated using the [sf](https://r-spatial.github.io/sf/)/[stars](https://r-spatial.github.io/stars/) packages.  Below the [original vignette](https://jamiemkass.github.io/ENMeval/) is adapted for use with the [`stars` branch](https://github.com/BigelowLab/ENMeval).
+To what extent can the ENMeval vignette be replicated using the [sf](https://r-spatial.github.io/sf/)/[stars](https://r-spatial.github.io/stars/) packages?  Below the [original vignette](https://jamiemkass.github.io/ENMeval/) is adapted for use with the [`stars` branch](https://github.com/BigelowLab/ENMeval).
 
 ### Install `stars` branch
 ```{r, eval = FALSE}
@@ -15,9 +15,9 @@ To what extent can the ENMeval vignette be replicated using the [sf](https://r-s
 remotes::install_github("BigelowLab/ENMeval", ref = "stars")
 ```
 
-### Note use of `NROW`
+### Note use of `NROW` instead of `nrow`
 
-Not that `NROW()` is used in place of `nrow()` to accommodate the use of `sfc` objects.  These are not data bearing objects, they just have feature definitions.If an `sfc` object such as `foo` has 1000 features then `nrow(foo)` will yiled `NULL` (meaning no rows), while `NROW(foo)` will yield 1000. See `?NROW` for more information.
+Note that `NROW()` is used in place of `nrow()` to accommodate the use of `sfc` objects.  These are not data-bearing objects, they just have feature definitions. If a `sfc` object such as `foo` has 1000 features then `nrow(foo)` will yield `NULL` (meaning no rows), while `NROW(foo)` will yield 1000. See `?NROW` for more information.
 
 
 
